@@ -1,0 +1,380 @@
+:root {
+    --bg-color: #0d1117;
+    --card-bg: #161b22;
+    --card-bg-hover: #21262d;
+    --primary-color: #58a6ff;
+    --primary-gradient: linear-gradient(135deg, #58a6ff, #bc8cff);
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+    --success-color: #2ea043;
+    --danger-color: #f85149;
+    --border-color: #30363d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.app-header {
+    padding: 24px 20px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.app-title {
+    font-size: 28px;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.date-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.date-selector button {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.date-display {
+    font-weight: 500;
+    font-size: 14px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.progress-section {
+    margin-top: 10px;
+}
+
+.progress-text {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+#progress-percentage {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.progress-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.progress-bar-container {
+    height: 10px;
+    background: var(--bg-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary-gradient);
+    width: 0%;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 5px;
+}
+
+.app-main {
+    flex: 1;
+    padding: 24px 20px;
+    overflow-y: auto;
+    padding-bottom: 100px;
+}
+
+.habits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.habit-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.habit-card:active {
+    transform: scale(0.98);
+}
+
+.habit-card.completed {
+    border-color: var(--success-color);
+    background: rgba(46, 160, 67, 0.05);
+}
+
+.habit-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+}
+
+.checkbox {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.checkbox i {
+    color: var(--bg-color);
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.habit-card.completed .checkbox {
+    background: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.habit-card.completed .checkbox i {
+    opacity: 1;
+}
+
+.habit-name {
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.habit-card.completed .habit-name {
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--border-color);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px;
+    transition: color 0.2s ease;
+}
+
+.habit-card:hover .delete-btn {
+    color: var(--danger-color);
+}
+
+/* For touch screens keep it visible enough or only on hold? Actually we can show it slightly out */
+@media (hover: none) {
+    .delete-btn {
+        color: var(--text-muted);
+    }
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 200px;
+    color: var(--text-muted);
+}
+
+.empty-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.empty-state p {
+    font-size: 16px;
+}
+
+.fab {
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(88, 166, 255, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fab:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(88, 166, 255, 0.6);
+}
+
+.fab:active {
+    transform: translateY(0);
+}
+
+/* Modal */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    width: 100%;
+    padding: 32px 24px 48px;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-top: 1px solid var(--border-color);
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content h2 {
+    margin-bottom: 24px;
+    font-size: 22px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    margin-bottom: 32px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.modal-content input:focus {
+    border-color: var(--primary-color);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.modal-actions button {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-cancel {
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(88, 166, 255, 0.3);
+}
+
+@media (min-width: 480px) {
+    .modal-overlay {
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .modal-content {
+        width: 90%;
+        border-radius: 24px;
+        padding: 32px 24px;
+        transform: scale(0.9);
+    }
+    
+    .modal-overlay.active .modal-content {
+        transform: scale(1);
+    }
+}

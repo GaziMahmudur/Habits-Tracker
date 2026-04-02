@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Habit Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-top">
+                <h1 class="app-title">Habitly</h1>
+                <div class="date-selector">
+                    <button id="prev-date"><i class="fas fa-chevron-left"></i></button>
+                    <div id="current-date-display" class="date-display">Today</div>
+                    <button id="next-date"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <div class="progress-text">
+                    <span id="progress-percentage">0%</span>
+                    <span class="progress-subtitle">Completed</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="habits-list" id="habits-list">
+                <!-- Habit items will be generated here by JS -->
+            </div>
+            
+            <!-- Empty state -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <i class="fas fa-leaf empty-icon"></i>
+                <p>No habits yet. Add one to get started!</p>
+            </div>
+        </main>
+
+        <!-- Floating Action Button -->
+        <button class="fab" id="add-habit-btn">
+            <i class="fas fa-plus"></i>
+        </button>
+
+        <!-- Add Habit Modal -->
+        <div class="modal-overlay" id="add-modal">
+            <div class="modal-content">
+                <h2>Add New Habit</h2>
+                <input type="text" id="habit-name-input" placeholder="e.g. Drink 2L Water" autocomplete="off">
+                <div class="modal-actions">
+                    <button class="btn-cancel" id="cancel-add-btn">Cancel</button>
+                    <button class="btn-primary" id="save-add-btn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
